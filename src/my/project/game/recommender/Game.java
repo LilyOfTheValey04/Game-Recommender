@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
-
+// TO DO
 public record Game(String name, String platform, LocalDateTime releaseDate, String summary, int metaScored, double userReview) {
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd-MMM-yyyy");
     private static final String GAME_ATTRIBUTE_DELIMITER = ",";

@@ -118,7 +118,7 @@ public class GameRecommender {
 
         return games.stream()
                 .filter(e -> e.platform().equals(platform))
-                .max(Comparator.comparing(Game ::metaScored))
+                .max(Comparator.comparing(Game ::userReview))
                 .orElseThrow(()-> new NoSuchElementException("no game released for the platform" + platform) );
     }
 
@@ -131,7 +131,6 @@ public class GameRecommender {
     public Map<String, Set<Game>> getAllGamesByPlatform() {
         return games.stream()
                 .collect(Collectors.groupingBy(Game::platform, Collectors.toSet()));
-
     }
 
     /**
@@ -150,9 +149,6 @@ public class GameRecommender {
                 .summaryStatistics();
 
         return summaryStatistics.getCount() !=0 ? summaryStatistics.getMax() - summaryStatistics.getMin() +1 : 0;
-
-
-
 
     }
 
